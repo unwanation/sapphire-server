@@ -6,10 +6,9 @@ import (
 
 type Character struct {
 	gorm.Model
-	Name         string
-	Description  string
-	SystemPrompt string
-	Chats        []*Chat `gorm:"many2many:character_chats;"`
+	Name        string
+	Description string
+	Chats       []*Chat `gorm:"many2many:character_chats;"`
 }
 
 type Chat struct {
