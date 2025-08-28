@@ -15,3 +15,17 @@ func LoadEnv() {
 func GetOpenAIKey() string {
 	return os.Getenv("OPENAI_API_KEY")
 }
+
+func GetOpenAIEndpoint() string {
+	if endpoint := os.Getenv("OPENAI_API_ENDPOINT"); endpoint != "" {
+		return endpoint
+	}
+	return "localhost:1234"
+}
+
+func GetProtocol() string {
+	if httpMode := os.Getenv("HTTP_MODE"); httpMode != "" {
+		return "http://"
+	}
+	return "https://"
+}
