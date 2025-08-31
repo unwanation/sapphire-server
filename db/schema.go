@@ -13,9 +13,11 @@ type Character struct {
 
 type Chat struct {
 	gorm.Model
-	Title      string
-	Messages   []Message
-	Characters []*Character `gorm:"many2many:character_chats;"`
+	Title           string
+	Messages        []Message
+	UserCharacterID uint
+	UserCharacter   Character
+	Characters      []*Character `gorm:"many2many:character_chats;"`
 }
 
 type CharacterChat struct {
